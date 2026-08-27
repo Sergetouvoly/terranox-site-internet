@@ -53,6 +53,8 @@ $pageTitle = 'Créer le compte administrateur';
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Créer le compte administrateur — TERRANOX</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
 <link rel="stylesheet" href="assets/admin.css">
 </head>
 <body class="adm-auth-body">

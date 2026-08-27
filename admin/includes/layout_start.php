@@ -10,6 +10,8 @@ $pageTitle = $pageTitle ?? 'Administration';
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title><?= htmlspecialchars($pageTitle, ENT_QUOTES, 'UTF-8') ?> — Administration TERRANOX</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16.png">
 <link rel="stylesheet" href="assets/admin.css">
 </head>
 <body>
