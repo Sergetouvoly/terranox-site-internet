@@ -87,7 +87,7 @@ nav.links a:not(.btn):hover{color:#fff}nav.links a:not(.btn):hover:after{width:1
 
 /* hero */
 .hero{position:relative;min-height:92vh;display:flex;align-items:center;color:#fff;background:linear-gradient(150deg,#16202a,var(--slate) 58%,#3a4a57);overflow:hidden}
-.hero .grid-bg{position:absolute;inset:0;opacity:.5;background-image:linear-gradient(var(--lineL) 1px,transparent 1px),linear-gradient(90deg,var(--lineL) 1px,transparent 1px);background-size:58px 58px;-webkit-mask-image:radial-gradient(ellipse 90% 80% at 72% 38%,#000,transparent 95%);mask-image:radial-gradient(ellipse 90% 80% at 72% 38%,#000,transparent 95%)}
+.hero .grid-bg{position:absolute;inset:0;pointer-events:none;opacity:.5;background-image:linear-gradient(var(--lineL) 1px,transparent 1px),linear-gradient(90deg,var(--lineL) 1px,transparent 1px);background-size:58px 58px;-webkit-mask-image:radial-gradient(ellipse 90% 80% at 72% 38%,#000,transparent 95%);mask-image:radial-gradient(ellipse 90% 80% at 72% 38%,#000,transparent 95%)}
 .hero .glow{position:absolute;inset:0;background:radial-gradient(circle at 86% 16%,rgba(189,90,51,.32),transparent 44%)}
 .hero .hexdeco{position:absolute;right:-130px;top:50%;transform:translateY(-50%);width:660px;height:660px;opacity:.5;pointer-events:none}
 .hero .inner{position:relative;z-index:2;padding:90px 0}
@@ -184,7 +184,7 @@ section{padding:108px 0}
 
 /* method (band) */
 .band{background:linear-gradient(160deg,var(--slate),var(--slate3));color:#fff;position:relative;overflow:hidden}
-.band .grid-bg{position:absolute;inset:0;opacity:.4;background-image:linear-gradient(var(--lineL) 1px,transparent 1px),linear-gradient(90deg,var(--lineL) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 20% 30%,#000,transparent);mask-image:radial-gradient(ellipse 70% 90% at 20% 30%,#000,transparent)}
+.band .grid-bg{position:absolute;inset:0;pointer-events:none;opacity:.4;background-image:linear-gradient(var(--lineL) 1px,transparent 1px),linear-gradient(90deg,var(--lineL) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 70% 90% at 20% 30%,#000,transparent);mask-image:radial-gradient(ellipse 70% 90% at 20% 30%,#000,transparent)}
 .band .sec-head h2{color:#fff}.band .sec-head p{color:rgba(255,255,255,.7)}
 .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;z-index:2}
 .step{padding:0 18px;position:relative}
