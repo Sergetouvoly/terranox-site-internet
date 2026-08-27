@@ -12,6 +12,9 @@ aucune clé secrète n'y est laissée.
 
 ## Démarrage rapide — check-list de mise en ligne
 
+> Suivi détaillé de tout ce qui reste avant l'ouverture au public (tâches
+> bloquantes, contenu à valider, vérifications) : [`docs/mise-en-ligne.md`](docs/mise-en-ligne.md).
+
 Dans l'ordre, pour passer du dossier local à un site en ligne et fonctionnel :
 
 - [ ] **1.** Vérifier que le domaine `terranoxgroupe.com` pointe bien vers l'hébergement
