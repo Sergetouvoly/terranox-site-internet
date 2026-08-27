@@ -3,6 +3,18 @@
 .playwright/traces/
 .playwright/videos/
 
+# Données créées par l'administration en production — ne JAMAIS versionner
+# (identifiants admin, statistiques de visite, tentatives de connexion)
+admin/data/credentials.json
+admin/data/analytics.json
+admin/data/login_attempts.json
+
+# Images envoyées depuis l'administration (garder uniquement les .htaccess)
+uploads/actualites/*
+uploads/galerie/*
+!uploads/actualites/.htaccess
+!uploads/galerie/.htaccess
+
 # Divers
 .DS_Store
 Thumbs.db
