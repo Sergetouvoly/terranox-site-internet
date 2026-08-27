@@ -84,9 +84,11 @@ papier en-tête officiel de l'entreprise, pour garantir la cohérence de l'ident
 
 **Prérequis pour l'administration (`/admin/`)** : LWS mutualisé inclut PHP par défaut,
 ce qui suffit. Vérifiez simplement dans votre Espace Client (*Mes services → PHP*) que
-la version sélectionnée est **PHP 7.4 ou supérieure** et que l'**extension GD** est
-active (elle l'est par défaut chez LWS ; c'est elle qui retraite les images envoyées).
-Aucune base de données n'est nécessaire.
+la version sélectionnée est **PHP 7.4 ou supérieure** et que les extensions **GD**
+(retraitement des images envoyées) et **mbstring** (comptage correct des caractères
+accentués) sont actives — elles le sont par défaut chez LWS. `exif` et `fileinfo`
+(également par défaut) servent au nettoyage des métadonnées et à la validation des
+fichiers image. Aucune base de données n'est nécessaire.
 
 **Droits d'écriture** : PHP doit pouvoir écrire dans certains dossiers pour que
 l'administration fonctionne (créer votre compte, publier un article, enregistrer une
@@ -239,6 +241,19 @@ powershell -NoProfile -ExecutionPolicy Bypass -File _devserver.ps1
 puis ouvrez `http://localhost:8642/` dans votre navigateur. `Ctrl+C` pour arrêter.
 Ce script est un outil de développement local uniquement — voir la note de la section 2
 sur les fichiers à ne pas envoyer chez LWS.
+
+`_devserver.ps1` sert uniquement des fichiers statiques : il ne fait **pas** tourner
+`/admin/` ni `track.php` (PHP). Pour tester l'administration en local, il faut PHP
+installé sur le poste et le serveur intégré de PHP, depuis ce dossier :
+
+```bash
+php -S localhost:8642
+```
+
+`http://localhost:8642/` pour le site, `http://localhost:8642/admin/` pour
+l'administration. Le premier accès à `/admin/` affiche l'écran de création de compte.
+Le formulaire de contact restera sur « pas encore configuré » tant que la clé
+Web3Forms n'est pas renseignée (§4), ce qui est normal.
 
 ## 8. Modifier le contenu
 
