@@ -1,0 +1,8 @@
+# Artefacts de session playwright-cli (voir .claude/skills/playwright-cli)
+.playwright-cli/
+.playwright/traces/
+.playwright/videos/
+
+# Divers
+.DS_Store
+Thumbs.db
