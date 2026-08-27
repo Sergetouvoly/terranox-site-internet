@@ -1,0 +1,10 @@
+# Contient les identifiants (hachés) de l'administrateur et le compteur
+# de tentatives de connexion : jamais accessible depuis le web, même par
+# accident, même si le fichier PHP qui le lit venait à échouer.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

@@ -1,0 +1,9 @@
+# Ce dossier ne contient que du code inclus par les pages PHP de l'admin :
+# il ne doit jamais être accessible directement depuis le web.
+<IfModule mod_authz_core.c>
+  Require all denied
+</IfModule>
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

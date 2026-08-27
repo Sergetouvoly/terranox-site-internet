@@ -1,0 +1,17 @@
+# Administration TERRANOX
+Options -Indexes -MultiViews
+<IfModule mod_headers.c>
+  Header always set X-Robots-Tag "noindex, nofollow"
+  # Jamais de mise en cache des pages d'administration (session, données
+  # sensibles) — y compris par un navigateur partagé/public.
+  Header always set Cache-Control "no-store, no-cache, must-revalidate, private"
+  Header always unset ETag
+</IfModule>
+FileETag None
+
+# Astuce : pour une couche de protection supplémentaire (recommandé),
+# activez la "Protection par mot de passe de répertoire" sur ce dossier
+# /admin/ depuis votre panneau LWS (cPanel). Cela ajoute une authentification
+# HTTP en amont de la page de connexion de l'administration, gérée
+# entièrement par LWS (vous choisissez vous-même l'identifiant et le mot
+# de passe dans leur interface — voir README.md, section 3).

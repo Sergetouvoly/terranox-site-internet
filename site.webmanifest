@@ -1,0 +1,14 @@
+{
+  "name": "TERRANOX GROUPE",
+  "short_name": "TERRANOX",
+  "description": "Bureau d'ingénierie et de construction à Abidjan — structures, travaux, maîtrise d'œuvre et formation. Devis gratuit.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#F4EFE7",
+  "theme_color": "#2E3A46",
+  "lang": "fr",
+  "icons": [
+    { "src": "assets/img/logo-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/logo-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -1,0 +1,124 @@
+# ==========================================================================
+# TERRANOX GROUPE — configuration Apache (hébergement mutualisé LWS)
+# Toutes les directives sont protégées par <IfModule> pour éviter une
+# erreur 500 si un module n'est pas activé sur l'hébergement.
+# ==========================================================================
+
+# --- Encodage par défaut ---------------------------------------------------
+AddDefaultCharset UTF-8
+
+# --- Redirection forcée vers HTTPS + domaine canonique ---------------------
+# Adaptez "terranoxgroupe.com" si le nom de domaine réel diffère, et
+# choisissez www / sans-www selon la configuration DNS retenue chez LWS.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # 1) Forcer HTTPS
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # 2) Forcer le domaine sans "www."
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# --- En-têtes de sécurité ----------------------------------------------------
+<IfModule mod_headers.c>
+  # Force le HTTPS pour les visites futures (2 ans) et les sous-domaines
+  Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains; preload"
+
+  # Empêche le navigateur de deviner un type MIME différent de celui déclaré
+  Header always set X-Content-Type-Options "nosniff"
+
+  # Interdit l'affichage du site dans une <iframe> tierce (anti-clickjacking)
+  Header always set X-Frame-Options "DENY"
+
+  # Limite les informations transmises dans l'en-tête Referer lors des
+  # navigations vers d'autres sites
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+  # Désactive les API navigateur sensibles non utilisées par ce site
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=(), interest-cohort=()"
+
+  # Isolation de fenêtre / ressources cross-origin
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+
+  # Politique de sécurité du contenu (source de vérité ; le <meta> du HTML
+  # sert de filet en complément mais n'a pas tous les mêmes effets)
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self'; connect-src 'self' https://api.web3forms.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+
+  # Ne pas exposer le nom/version du serveur dans les réponses (si autorisé
+  # par l'hébergeur ; sinon cette ligne est simplement ignorée)
+  Header unset X-Powered-By
+  Header unset Server
+</IfModule>
+
+ServerSignature Off
+
+# --- Pas de script serveur en dehors de /admin/ -----------------------------
+# Le site public reste 100% statique ; seule l'administration (/admin/)
+# utilise PHP. Défense en profondeur : les types de script qui ne servent
+# JAMAIS nulle part sur ce site restent bloqués partout, et /uploads/
+# bloque explicitement l'exécution de PHP (voir uploads/*/.htaccess) même
+# si un fichier y était déposé par erreur.
+<FilesMatch "\.(pl|py|cgi|asp|aspx|sh|exe|ps1|bat|cmd)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# --- Fichiers et dossiers sensibles jamais servis ---------------------------
+<FilesMatch "^(\.htaccess|\.htpasswd|\.git.*|\.env.*|composer\.(json|lock)|package(-lock)?\.json|README\.md|SECURITY\.md|.*\.log)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# --- Pas de listing de répertoire -------------------------------------------
+Options -Indexes -MultiViews +FollowSymLinks
+ServerTokens Prod
+
+# --- Pas d'ETag basé sur l'inode (évite une fuite d'information interne) ---
+<IfModule mod_headers.c>
+  Header unset ETag
+</IfModule>
+FileETag None
+
+# --- Pages d'erreur personnalisées ------------------------------------------
+ErrorDocument 404 /404.html
+ErrorDocument 500 /500.html
+
+# --- Compression (performance) ----------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# --- Mise en cache des ressources statiques ---------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType application/manifest+json "access plus 1 week"
+</IfModule>
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|png|jpg|jpeg|svg|webp|woff2?)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
